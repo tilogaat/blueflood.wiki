@@ -10,6 +10,7 @@ Graphite has no concept of pre-aggregated metrics. In the graphite backend for s
 Question: Should BF maintain this semantic difference with Graphite? Is it possible to do more interesting things with pre-ag metrics since BF has more context for the metric
 
 Statsd Metrics -
+
 Counters:
 ```
 sample_counter:1|c
@@ -17,3 +18,25 @@ sample_counter:1|c
 sample_counter:5|c
 ```
 In this example, on flush, the  value of sample_counter that will be sent to the backend will be 1+5=6. The value of sample_counter will be reset to 0 after the flush. 
+
+
+Timers:
+```
+sample_timer:320|ms
+```
+In this example, it took 320 ms to complete some action for the sample_timer.
+For a timer, StatsD figures out percentiles, average (mean), standard deviation, sum, lower and upper bounds for the flush interval. The percentile threshold can be tweaked with config.percentThreshold.
+
+The percentile threshold can be a single value, or a list of values, and will generate the following list of stats for each threshold. In the following example, 90 is the percentile value:
+
+stats.timers.sample_timer.mean_90
+stats.timers.sample_timer.upper_90
+stats.timers.sample_timer.sum_90 
+
+
+Sets:
+```
+sample_set:2135|s
+```
+
+In this example, we are recording unique event ids in the sample_set. 
