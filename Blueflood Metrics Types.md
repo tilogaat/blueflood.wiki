@@ -41,3 +41,10 @@ sample_set:2135|s
 ```
 
 In this example, we are recording unique event ids in the sample_set. 
+
+
+## CollectD Metrics
+### Derivatives: 
+These data sources assume that the change of the value is interesting, i.e. the derivative. Such data sources are very common with events that can be counted, for example the number of emails that have been received by an MTA since it was started. The total number of emails is not interesting, but the change since the value has been read the last time. The value is therefore converted to a rate using the following formula https://collectd.org/wiki/images/math/9/2/f/92ff5dc6a742176363fb05dbe86ebb4c.png
+
+
