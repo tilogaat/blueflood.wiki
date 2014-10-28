@@ -16,9 +16,9 @@ Question: Should BF maintain this semantic difference with Graphite? Is it possi
 ```
 sample_counter:1|c
 
-sample_counter:5|c
+sample_counter:1|c
 ```
-In this example, on flush, the  value of sample_counter that will be sent to the backend will be 1+5=6. The value of sample_counter will be reset to 0 after the flush. 
+In this example, on flush, the  value of sample_counter that will be sent to the backend will be 1+1=2. The value of sample_counter will be reset to 0 after the flush. 
 
 
 ## Timers:
