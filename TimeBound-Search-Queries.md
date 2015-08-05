@@ -1,4 +1,4 @@
-TL;DR - We use time-based ES indexes to write metrics and we use an ES alias for reading metrics.
+**TL;DR** - We use time-based ES indexes to write metrics and we use an ES alias for reading metrics.
 
 Long proposal: 
 
@@ -192,8 +192,16 @@ curl http://localhost:9200/_template/metrics-test -X PUT -d '{
 }'
 ```
 
-References:
+**Todo:**
+
+1. Rather than BF manually sharding the indexes by time, it will be great if we can include a timestamp in the document and ES automatically figures out that it needs to be written to a particular index.
+2. We can support range for metrics list with some more code in BF. 
+```
+/search?query=*&from=141329000&to=141400000
+```
+Internally in BF, we can do a Range to Resolution mapping and return lists weekly, monthly, 3 months, 6 months, a year etc 
+
+**References:**
 
 1. https://www.elastic.co/guide/en/elasticsearch/guide/current/time-based.html
 2. https://www.elastic.co/guide/en/elasticsearch/guide/current/index-templates.html
-
