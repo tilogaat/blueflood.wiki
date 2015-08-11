@@ -205,3 +205,21 @@ Internally in BF, we can do a Range to Resolution mapping and return lists weekl
 
 1. https://www.elastic.co/guide/en/elasticsearch/guide/current/time-based.html
 2. https://www.elastic.co/guide/en/elasticsearch/guide/current/index-templates.html
+
+
+
+------------------------------------
+
+Hey there Tilo,
+
+Thanks for throwing this out there, it’s a very good discussion.
+
+1. I think this doc would do well to describe the problem we’re trying to solve.  If you put something after the tl;dr like: “currently, when you execute a metrics list call you get back a list of metrics since the dawn of time.  Particularly when a customer creates and deletes servers or other entities often, this will be a long list of obsolete information.”
+1. In addition, I think what you’re describing is an initial step in the process towards the eventual goal of user-specified date ranges.  It would be good to call that out at some point early.  I only figured this out from your to-do’s at the end.
+1. A three-month alias is probably ok as a first step, but it can be a little misleading, no?  On October 1st, that query will return two months + one day of metric names.  For most customers, it’s probably more or less the same list as on September 30th, but for others it might be confusing.  Instead of a 90-day moving window, we’re giving them a sudden drop-off and slow build-up of metrics names.  If I was really paying attention, I’d be a little confused.
+1. Why shard by month?  Why not by day?  Is there a space concern or an optimization within ES that is better at a month?  To play devil’s advocate, once we add the ability to query for a date range in BF, people will select ranges that are on the borders of months often, potentially doubling or, in the worst case, tripling the number of potential matches.  It’s not a crippling concern, but I wonder whether we should just follow logstash’s lead here and index daily
+1. In terms of deleting the index, I understand that we’d still use curator or set up some process ourselves, but I was wondering about the alias: do we have to remove old indexes from the alias as well?  Like, on October 1st, do we have to update the metrics_last_3_months alias so that it DOESN’T have the July index anymore?
+
+Anyway, some thoughts to kick off the discussion.
+
+-Alex
