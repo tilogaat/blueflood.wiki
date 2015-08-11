@@ -2,7 +2,6 @@
 
 Long proposal: 
 Our ultimate aim is to support metrics list by time, eg. /search?query=*&from=141329000&to=141400000
-
 As a first step, we need to associate metric name indices with time-ranges in ElasticSearch. 
 
 We use time-based ES indexes to write metrics and we use an ES alias for reading metrics.
