@@ -1,6 +1,6 @@
 **Current Problem** - Currently the metrics list call to Blueflood returns all the metrics sent by the tenant since the beginning of time. It is really confusing to the user because metrics turn obsolete as soon as the servers and entities associated with them are deleted. Also, some of our users have dashboard that need to display the status of only the most recent metrics. They have to manually filter out the metrics on their own. 
 
-Long proposal: 
+**Proposal:** 
 Our ultimate aim is to support metrics list by time, eg. /search?query=*&from=141329000&to=141400000
 As a first step, we need to associate metric name indices with time-ranges in ElasticSearch. 
 
