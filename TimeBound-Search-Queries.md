@@ -1,7 +1,11 @@
-**TL;DR** - We use time-based ES indexes to write metrics and we use an ES alias for reading metrics.
+**Current Problem** - Currently the metrics list call to Blueflood returns all the metrics sent by the tenant since the beginning of time. It is really confusing to the user because metrics turn obsolete as soon as the servers and entities associated with them are deleted. Also, some of our users have dashboard that need to display the status of only the most recent metrics. They have to manually filter out the metrics on their own. 
 
 Long proposal: 
 
+We need to support metrics list by time, eg. /search?query=*&from=141329000&to=141400000
+As a first step, we need to associate metric name indices with time-ranges in ElasticSearch. 
+
+We use time-based ES indexes to write metrics and we use an ES alias for reading metrics.
 The idea is from logstash. Logstash writes logs to indexes that are timebased eg. logs_2014-10-24
 
 We adopt the same technique for writing metrics too. We write metrics to an index that gets rotated monthly, for example : all metrics seen in Aug 2015 will be written to metrics_metadata-082015 and all metrics seen in Sept will be written to metrics_metadata-092015. 
